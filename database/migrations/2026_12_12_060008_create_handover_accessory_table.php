@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('handover_accessory', function (Blueprint $table) {
-            $table->id();
-            $table->string('name')->unique();
-            $table->timestamps();
+            $table->foreignId('handover_id')->constrained('device_handovers')->cascadeOnDelete();
+            $table->foreignId('accessory_id')->constrained('accessories')->cascadeOnDelete();
+            $table->primary(['handover_id', 'accessory_id']);
         });
     }
 

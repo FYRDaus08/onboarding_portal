@@ -20,6 +20,9 @@
                             Devices
                         </x-nav-link>
                     @endif
+                    <x-nav-link :href="route('handovers.index')" :active="request()->routeIs('handovers.*')">
+                        {{ auth()->user()->role === 'admin' ? 'Handovers' : 'My handovers' }}
+                    </x-nav-link>
                 </div>
             </div>
 
