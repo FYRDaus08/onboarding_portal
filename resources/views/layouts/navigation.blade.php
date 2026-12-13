@@ -23,6 +23,9 @@
                     <x-nav-link :href="route('handovers.index')" :active="request()->routeIs('handovers.*')">
                         {{ auth()->user()->role === 'admin' ? 'Handovers' : 'My handovers' }}
                     </x-nav-link>
+                    <x-nav-link :href="route('issues.index')" :active="request()->routeIs('issues.*')">
+                        {{ auth()->user()->role === 'admin' ? 'Issue reports' : 'My issues' }}
+                    </x-nav-link>
                 </div>
             </div>
 
