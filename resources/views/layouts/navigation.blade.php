@@ -29,6 +29,9 @@
                     <x-nav-link :href="route('kb.index')" :active="request()->routeIs('kb.*')">
                         Knowledge base
                     </x-nav-link>
+                    <x-nav-link :href="route('support')" :active="request()->routeIs('support')">
+                        Support
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -83,6 +86,23 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
+            </x-responsive-nav-link>
+            @if (auth()->user()->role === 'admin')
+            <x-responsive-nav-link :href="route('devices.index')" :active="request()->routeIs('devices.*')">
+                Devices
+            </x-responsive-nav-link>
+            @endif
+            <x-responsive-nav-link :href="route('handovers.index')" :active="request()->routeIs('handovers.*')">
+                {{ auth()->user()->role === 'admin' ? 'Handovers' : 'My handovers' }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('issues.index')" :active="request()->routeIs('issues.*')">
+                {{ auth()->user()->role === 'admin' ? 'Issue reports' : 'My issues' }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('kb.index')" :active="request()->routeIs('kb.*')">
+                Knowledge base
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('support')" :active="request()->routeIs('support')">
+                Support
             </x-responsive-nav-link>
         </div>
 
