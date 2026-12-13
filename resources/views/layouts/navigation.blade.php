@@ -26,6 +26,9 @@
                     <x-nav-link :href="route('issues.index')" :active="request()->routeIs('issues.*')">
                         {{ auth()->user()->role === 'admin' ? 'Issue reports' : 'My issues' }}
                     </x-nav-link>
+                    <x-nav-link :href="route('kb.index')" :active="request()->routeIs('kb.*')">
+                        Knowledge base
+                    </x-nav-link>
                 </div>
             </div>
 

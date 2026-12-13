@@ -45,5 +45,7 @@ class DatabaseSeeder extends Seeder
             'password' => 'ChangeMe123!',
             'role' => 'employee',
         ]);
+
+        $this->call(KbArticleSeeder::class);
     }
 }
